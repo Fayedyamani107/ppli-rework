@@ -559,6 +559,16 @@ const Berita = () => {
         }
 
         /* ── Responsive ── */
+        @media (max-width: 768px) {
+          .page-header-section { padding: 10vw 5vw; }
+          .featured-section { padding: 0 5vw 10vw; }
+          .news-section { padding: 0 5vw 10vw; }
+          .footer { padding: 10vw 5vw; }
+          .featured-img-wrap img { height: 240px; }
+          .featured-content { padding: 24px; }
+          .search-wrap { width: 100%; }
+        }
+
         @media (min-width: 768px) {
           .nav-links { display: flex; }
           .menu-toggle { display: none !important; }

@@ -486,6 +486,16 @@ const Profil = () => {
         }
 
         /* ── Responsive ── */
+        @media (max-width: 768px) {
+          .hero-profil { padding: 10vw 5vw; }
+          .hero-profil h1 { font-size: 32px; }
+          .visi-misi-section { padding: 10vw 5vw; }
+          .board-section { padding: 10vw 5vw; }
+          .footer { padding: 10vw 5vw; }
+          .vm-card { padding: 24px; }
+          .board-card-img { height: auto; aspect-ratio: 4/3; }
+        }
+
         @media (min-width: 768px) {
           .nav-links { display: flex; }
           .menu-toggle { display: none !important; }

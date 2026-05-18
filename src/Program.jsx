@@ -709,6 +709,15 @@ const Program = () => {
         .footer-links a:hover { color: var(--secondary-fixed); text-decoration: underline; }
 
         /* ── Responsive ── */
+        @media (max-width: 768px) {
+          .hero-program { padding: 10vw 5vw 10vw; }
+          .sertifikasi-section, .seminar-section, .footer { padding: 10vw 5vw; }
+          .hero-program h1 { font-size: 32px; }
+          .section-header h2 { font-size: 28px; }
+          .btn-primary, .btn-outline, .btn-daftar { width: 100%; text-align: center; justify-content: center; }
+          .hero-btns { flex-direction: column; width: 100%; }
+        }
+
         @media (min-width: 768px) {
           .nav-links { display: flex; }
           .menu-toggle { display: none !important; }

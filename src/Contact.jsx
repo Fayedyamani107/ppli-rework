@@ -426,15 +426,24 @@ const Contact = () => {
           }
 
           @media (max-width: 767px) {
+            .page-header { padding: 10vw 5vw 48px; }
             .page-header h1 {
-              font-size: 36px;
+              font-size: 32px;
             }
             .page-header p {
               font-size: 16px;
             }
             .info-card, .subgrid-card {
               padding: 1.5rem;
+              flex-direction: column;
+              align-items: flex-start;
+              gap: 1rem;
             }
+            .btn-submit {
+              width: 100%;
+              justify-content: center;
+            }
+            .map-container { height: 320px; }
           }
         `}
       </style>

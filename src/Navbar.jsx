@@ -2,14 +2,27 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
 const Navbar = ({ activePage }) => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(window.innerWidth > 768);
 
   useEffect(() => {
-    const handleResize = () => setIsDesktop(window.innerWidth > 768);
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth > 768);
+      if (window.innerWidth > 768) {
+        setIsOpen(false);
+      }
+    };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  }, [isOpen]);
 
   return (
     <>
@@ -175,29 +188,80 @@ const Navbar = ({ activePage }) => {
           border: none;
           cursor: pointer;
           color: var(--primary);
+          padding: 8px; /* For better touch target */
+          min-width: 44px;
+          min-height: 44px;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .mobile-menu-overlay {
+          position: fixed;
+          top: 72px;
+          left: 0;
+          width: 100%;
+          height: calc(100vh - 72px);
+          background: rgba(0, 0, 0, 0.4);
+          z-index: 998;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.open {
+          opacity: 1;
+          pointer-events: auto;
         }
 
         .mobile-menu {
+          position: fixed;
+          top: 72px;
+          left: -100%;
+          width: 80%;
+          max-width: 320px;
+          height: calc(100vh - 72px);
           background: white;
-          padding: 20px 32px;
+          padding: 24px 32px;
           display: flex;
           flex-direction: column;
-          gap: 16px;
-          border-bottom: 1px solid var(--outline);
+          gap: 8px;
+          border-right: 1px solid var(--outline);
+          z-index: 999;
+          transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          overflow-y: auto;
+          box-shadow: 4px 0 15px rgba(0,0,0,0.05);
+        }
+
+        .mobile-menu.open {
+          left: 0;
         }
 
         .mobile-menu a {
           text-decoration: none;
           color: #444;
-          font-size: 15px;
+          font-size: 16px;
           font-weight: 500;
+          padding: 12px 16px;
+          border-radius: 8px;
+          transition: background 0.2s;
+          display: block;
+        }
+        
+        .mobile-menu a:hover {
+          background: var(--surface-container-low);
+        }
+        
+        .mobile-menu a.active {
+          color: var(--primary);
+          background: var(--surface-container-low);
+          font-weight: 700;
         }
 
         @media (min-width: 768px) {
           .nav-links { display: flex; }
         }
         @media (max-width: 768px) {
-          .menu-toggle { display: block; }
+          .menu-toggle { display: flex; }
         }
       `}</style>
 
@@ -225,29 +289,29 @@ const Navbar = ({ activePage }) => {
 
           <div className="nav-right">
             {isDesktop && <button className="btn-login">Member Login</button>}
-            <button className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-              <span className="material-symbols-outlined">{isMenuOpen ? 'close' : 'menu'}</span>
+            <button className="menu-toggle" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle menu">
+              <span className="material-symbols-outlined">{isOpen ? 'close' : 'menu'}</span>
             </button>
           </div>
         </div>
 
-        {isMenuOpen && (
-          <div className="mobile-menu">
-            <Link to="/" className={activePage === 'home' ? 'active' : ''}>Home</Link>
-            <Link to="/profil" className={activePage === 'profil' ? 'active' : ''}>Profil</Link>
-            
-            <div style={{ display: 'flex', flexDirection: 'column', paddingLeft: '12px', borderLeft: '2px solid var(--outline)', gap: '10px' }}>
-              <Link to="/program" style={{ fontWeight: '700', color: 'var(--primary)' }}>Program</Link>
-              <Link to="/program/pelatihan" style={{ fontSize: '14px', paddingLeft: '10px' }}>• Pelatihan & Sertifikasi</Link>
-              <Link to="/program/seminar" style={{ fontSize: '14px', paddingLeft: '10px' }}>• Seminar & Workshop</Link>
-            </div>
-
-            <Link to="/kalender" className={activePage === 'kalender' ? 'active' : ''}>Kalender</Link>
-            <Link to="/berita" className={activePage === 'berita' ? 'active' : ''}>Berita</Link>
-            <Link to="/contact" className={activePage === 'contact' ? 'active' : ''}>Contact</Link>
-            {!isDesktop && <button className="btn-login" style={{ marginTop: '8px' }}>Member Login</button>}
+        <div className={`mobile-menu-overlay ${isOpen ? 'open' : ''}`} onClick={() => setIsOpen(false)}></div>
+        
+        <div className={`mobile-menu ${isOpen ? 'open' : ''}`}>
+          <Link to="/" onClick={() => setIsOpen(false)} className={activePage === 'home' ? 'active' : ''}>Home</Link>
+          <Link to="/profil" onClick={() => setIsOpen(false)} className={activePage === 'profil' ? 'active' : ''}>Profil</Link>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', margin: '4px 0', background: '#f9fafb', borderRadius: '8px', padding: '8px 0' }}>
+            <Link to="/program" onClick={() => setIsOpen(false)} style={{ fontWeight: '700', color: 'var(--primary)', padding: '12px 16px' }}>Program</Link>
+            <Link to="/program/pelatihan" onClick={() => setIsOpen(false)} style={{ fontSize: '15px', paddingLeft: '32px' }}>• Pelatihan & Sertifikasi</Link>
+            <Link to="/program/seminar" onClick={() => setIsOpen(false)} style={{ fontSize: '15px', paddingLeft: '32px' }}>• Seminar & Workshop</Link>
           </div>
-        )}
+
+          <Link to="/kalender" onClick={() => setIsOpen(false)} className={activePage === 'kalender' ? 'active' : ''}>Kalender</Link>
+          <Link to="/berita" onClick={() => setIsOpen(false)} className={activePage === 'berita' ? 'active' : ''}>Berita</Link>
+          <Link to="/contact" onClick={() => setIsOpen(false)} className={activePage === 'contact' ? 'active' : ''}>Contact</Link>
+          {!isDesktop && <button className="btn-login" style={{ marginTop: '16px', width: '100%', padding: '12px', justifyContent: 'center' }}>Member Login</button>}
+        </div>
       </nav>
     </>
   );

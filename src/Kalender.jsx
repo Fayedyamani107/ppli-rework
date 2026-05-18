@@ -506,11 +506,19 @@ const Kalender = () => {
         }
         @media (max-width: 768px) {
           .layout-grid { grid-template-columns: 1fr; }
-          .event-card { flex-direction: column; align-items: flex-start; gap: 16px; }
+          .event-card { flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; }
           .event-action { width: 100%; }
           .event-action button { width: 100%; }
-          .collab-buttons { flex-direction: column; }
+          .collab-buttons { flex-direction: column; width: 100%; }
           .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+          .footer-bottom-bar { flex-direction: column; gap: 16px; text-align: center; }
+          .event-meta { flex-direction: column; align-items: flex-start; gap: 8px; }
+        }
+        @media (max-width: 480px) {
+          .calendar-date { width: 44px; height: 44px; font-size: 15px; }
+          .calendar-grid { gap: 8px 0; }
+          .sidebar-calendar { padding: 16px; }
+          .page-header h1 { font-size: 28px; }
         }
       `}</style>
       <Navbar activePage="kalender" />

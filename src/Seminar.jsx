@@ -94,6 +94,19 @@ const Seminar = () => {
           }
           
           .footer-simple { background: #031632; color: white; padding: 60px 0; margin-top: 80px; }
+          .footer-container { display: flex; justify-content: space-between; gap: 40px; }
+          .bottom-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 25px; }
+          
+          @media (max-width: 768px) {
+            .hero-card { flex-direction: column; }
+            .hero-text { padding: 30px 20px; }
+            .hero-image { min-height: 250px; }
+            .agenda-grid { grid-template-columns: 1fr; }
+            .bottom-grid { grid-template-columns: 1fr; }
+            .footer-container { flex-direction: column; gap: 30px; }
+            .footer-simple { padding: 40px 0; }
+            .meta-info { flex-direction: column; gap: 8px; }
+          }
         `}
       </style>
 
@@ -171,7 +184,7 @@ const Seminar = () => {
         </div>
 
         {/* Bottom Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '25px' }}>
+        <div className="bottom-grid">
           {agendas.slice(2).map((item, index) => (
             <div className="card" key={index}>
               <div className="card-body">
@@ -198,7 +211,7 @@ const Seminar = () => {
 
       {/* Footer */}
       <footer className="footer-simple">
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <div className="container footer-container">
           <div>
             <h3>PPLI</h3>
             <p style={{ maxWidth: '300px', fontSize: '13px', marginTop: '15px', opacity: 0.7 }}>Perkumpulan Profesi Likuidator Indonesia adalah wadah tunggal organisasi profesi likuidator yang independen dan profesional di Indonesia.</p>

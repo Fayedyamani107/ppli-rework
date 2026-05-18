@@ -200,7 +200,7 @@ const Home = () => {
           position: relative;
           padding: 0;
           color: white;
-          min-height: 1080px;
+          min-height: 100vh;
           display: flex;
           flex-direction: column;
           align-items: stretch;
@@ -253,9 +253,9 @@ const Home = () => {
           top: 0; right: 0; bottom: 0; left: 0;
           opacity: 0.55;
           background-image: url(${HeroBg});
-          background-size: 1920px 1080px;
+          background-size: cover;
           background-repeat: no-repeat;
-          background-position: center;
+          background-position: center top;
           z-index: 0;
           filter: saturate(0.6);
         }
@@ -352,7 +352,11 @@ const Home = () => {
           display: flex;
           gap: 14px;
           justify-content: center;
-          margin-top: 10px;
+          margin-top: 400px;
+          position: sticky;
+          bottom: 100px;
+          z-index: 10;
+          padding: 0 24px;
         }
         .btn-gold {
           background: var(--gold);
@@ -371,17 +375,20 @@ const Home = () => {
         }
         .btn-gold:hover { background: var(--gold-hover); }
         .btn-dark-outline {
-          background: rgba(255,255,255,0.08);
+          background: rgba(3,22,50,0.85); /* semi transparent navy */
           color: white;
-          border: 1px solid rgba(255,255,255,0.3);
+          border: 1px solid rgba(255,255,255,0.4);
           padding: 18px 40px;
           border-radius: 6px;
           font-size: 18px;
           font-weight: 700;
           cursor: pointer;
           transition: background 0.2s;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
         }
-        .btn-dark-outline:hover { background: rgba(255,255,255,0.15); }
+        .btn-dark-outline:hover { background: rgba(3,22,50,1); }
 
         /* Card Statistik di kanan */
         .hero-stats-card {
@@ -956,23 +963,48 @@ const Home = () => {
           .hero-stats-card { min-width: 180px; }
         }
         @media (max-width: 768px) {
-          .hero-body { padding: 40px 24px; }
+          .hero-section { min-height: auto; }
+          .hero-body { padding: 4vw 5vw 15vw; }
           .hero-content { flex-direction: column; align-items: flex-start; }
           .hero-title { font-size: 28px; }
           .hero-title-italic { font-size: 32px; }
-          .hero-actions { flex-direction: column; }
+          .hero-actions { 
+            flex-direction: column; 
+            align-items: center;
+            margin-top: 250px; 
+            bottom: 40px;
+            gap: 12px;
+          }
           .hero-stats-card { max-width: 100%; min-width: unset; width: 100%; }
-          .pilar-section-header { flex-direction: column; align-items: flex-start; gap: 32px; }
-          .stats-row { gap: 32px; }
+          .pilar-section-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+          .stats-row { gap: 24px; flex-direction: column; width: 100%; }
           .stats-item h3 { font-size: 38px; }
           .testimonial-container { grid-template-columns: 1fr; }
-          .testimonial-content { padding: 40px 24px; }
+          .testimonial-content { padding: 8vw 5vw; }
           .quote-text { font-size: 17px; }
           .berita-grid { grid-template-columns: 1fr; }
           .pendaftaran-container { flex-direction: column; align-items: flex-start; }
           .pendaftaran-meta { flex-direction: column; gap: 12px; }
-          .pendaftaran-right { flex-direction: column; align-items: flex-start; gap: 16px; }
+          .pendaftaran-right { flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; }
           .footer-home-container { grid-template-columns: 1fr; gap: 32px; }
+          .pilar-grid { grid-template-columns: 1fr; }
+          .section-title { font-size: 32px !important; }
+        }
+        @media (max-width: 480px) {
+          .hero-title { font-size: 24px; }
+          .hero-title-italic { font-size: 28px; }
+          .hero-actions { margin-top: 180px; bottom: 24px; }
+          .btn-gold, .btn-dark-outline { 
+            width: 100%; 
+            max-width: 320px; 
+            text-align: center; 
+            padding: 14px 20px; 
+            justify-content: center; 
+          }
+          .pilar-section, .berita-section, .pendaftaran-section { padding: 10vw 5vw; }
+          .footer-home { padding: 10vw 5vw 5vw; }
+          .stats-item h3 { font-size: 32px; }
+          .section-title { font-size: 28px !important; }
         }
       `}</style>
 
@@ -985,14 +1017,9 @@ const Home = () => {
         <div className="hero-overlay"></div>
 
         {/* Tombol Sticky */}
-        <div className="hero-actions" style={{ 
-          position: 'sticky', 
-          bottom: '100px', 
-          zIndex: 10,
-          marginTop: '400px' // Memberi jarak agar tidak langsung muncul di atas jika diinginkan
-        }}>
-          <Link to="#" className="btn-gold" style={{ textDecoration: 'none' }}>Join Member</Link>
-          <Link to="/program" className="btn-dark-outline" style={{ textDecoration: 'none' }}>Program Sertifikasi</Link>
+        <div className="hero-actions">
+          <Link to="#" className="btn-gold">Join Member</Link>
+          <Link to="/program" className="btn-dark-outline">Program Sertifikasi</Link>
         </div>
 
         {/* Body hero: kiri teks, kanan card statistik */}
